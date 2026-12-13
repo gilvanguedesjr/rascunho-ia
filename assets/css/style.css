@@ -15,6 +15,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;letter-spaci
 
 .topo{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 0 0}
 .topo img{width:30px;height:30px;object-fit:contain}
+.topo .topo-fundador{width:36px;height:36px;object-fit:cover;border-radius:50%;border:1px solid var(--line-2)}
 .topo span{font-size:10px;letter-spacing:.38em;text-transform:uppercase;font-weight:500;color:rgba(255,255,255,.9)}
 
 /* telas */
