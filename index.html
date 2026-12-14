@@ -42,8 +42,8 @@
 
   <!-- TELA 2: perguntas -->
   <main class="tela" id="quiz">
-    <div class="barra"><i id="progresso"></i></div>
-    <div class="conta"><button class="voltar" id="voltar" type="button" hidden>← Voltar</button><span id="contador">1 de 7</span></div>
+    <div class="barra" role="progressbar" aria-label="Progresso do questionário" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><i id="progresso"></i></div>
+    <div class="conta"><button class="voltar" id="voltar" type="button" hidden>← Voltar</button><span id="contador" aria-live="polite">1 de 7</span></div>
     <div id="pergunta"></div>
   </main>
 
