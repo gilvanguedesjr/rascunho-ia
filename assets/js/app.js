@@ -74,20 +74,21 @@
     var p = PASSOS[atual];
     document.getElementById("progresso").style.width = Math.round((atual / PASSOS.length) * 100) + "%";
     document.getElementById("contador").textContent = (atual + 1) + " de " + PASSOS.length;
+    document.querySelector(".barra").setAttribute("aria-valuenow", String(atual + 1));
     document.getElementById("voltar").hidden = atual === 0;
 
     var box = document.createElement("div"); box.className = "pergunta";
-    var h = document.createElement("h2"); h.textContent = typeof p.titulo === "function" ? p.titulo() : p.titulo; box.appendChild(h);
+    var h = document.createElement("h2"); h.id = "pergunta-" + p.id; h.textContent = typeof p.titulo === "function" ? p.titulo() : p.titulo; box.appendChild(h);
     var dica = document.createElement("p"); dica.className = "dica"; dica.textContent = p.dica || ""; box.appendChild(dica);
 
     if (p.tipo === "opcoes") {
-      var lista = document.createElement("div"); lista.className = "opcoes";
+      var lista = document.createElement("div"); lista.className = "opcoes"; lista.setAttribute("role", "group"); lista.setAttribute("aria-labelledby", h.id);
       p.opcoes.forEach(function (txt) {
         var b = document.createElement("button"); b.type = "button"; b.className = "opcao"; b.textContent = txt;
-        if (estado.r[p.id] === txt) b.classList.add("sel");
+        if (estado.r[p.id] === txt) { b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); } else { b.setAttribute("aria-pressed", "false"); }
         b.addEventListener("click", function () {
-          lista.querySelectorAll(".opcao").forEach(function (x) { x.classList.remove("sel"); });
-          b.classList.add("sel"); estado.r[p.id] = txt; guardar();
+          lista.querySelectorAll(".opcao").forEach(function (x) { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); });
+          b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); estado.r[p.id] = txt; guardar();
           setTimeout(avanca, 180);
         });
         lista.appendChild(b);
@@ -95,16 +96,20 @@
       box.appendChild(lista);
     } else {
       var form = document.createElement("form"); form.noValidate = true;
-      var inp = document.createElement("input"); inp.className = "campo"; inp.placeholder = p.placeholder; inp.autocomplete = p.auto;
+      var inp = document.createElement("input"); inp.className = "campo"; inp.id = "campo-" + p.id; inp.setAttribute("aria-labelledby", h.id); inp.placeholder = p.placeholder; inp.autocomplete = p.auto;
       inp.type = p.tipo === "texto" ? "text" : p.tipo; inp.value = estado.r[p.id] || "";
       if (p.tipo === "tel") { inp.inputMode = "numeric"; inp.addEventListener("input", function () { mascaraTel(inp); }); }
       if (p.tipo === "email") inp.inputMode = "email";
-      var erro = document.createElement("p"); erro.className = "erro"; erro.setAttribute("role", "alert");
+      inp.addEventListener("input", function () { inp.classList.remove("ruim"); inp.removeAttribute("aria-invalid"); erro.textContent = ""; });
+      var erro = document.createElement("p"); erro.id = "erro-" + p.id; erro.className = "erro"; erro.setAttribute("role", "alert");
+      inp.setAttribute("aria-describedby", (p.dica ? "dica-" + p.id + " " : "") + erro.id);
+      if (p.dica) dica.id = "dica-" + p.id;
       var ok = document.createElement("button"); ok.type = "submit"; ok.className = "btn"; ok.textContent = "Continuar";
       form.appendChild(inp); form.appendChild(erro); form.appendChild(ok);
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        if (!p.valida(inp.value)) { inp.classList.add("ruim"); erro.textContent = p.erro; inp.focus(); return; }
+        if (!p.valida(inp.value)) { inp.classList.add("ruim"); inp.setAttribute("aria-invalid", "true"); erro.textContent = p.erro; inp.focus(); return; }
+        inp.removeAttribute("aria-invalid");
         estado.r[p.id] = p.id === "nome" ? limpaNome(inp.value) : inp.value.trim(); guardar();
         avanca();
       });
