@@ -74,7 +74,8 @@
     var p = PASSOS[atual];
     document.getElementById("progresso").style.width = Math.round((atual / PASSOS.length) * 100) + "%";
     document.getElementById("contador").textContent = (atual + 1) + " de " + PASSOS.length;
-    document.querySelector(".barra").setAttribute("aria-valuenow", String(atual + 1));
+    document.querySelector(".barra").setAttribute("aria-valuenow", String(atual));
+    document.querySelector(".barra").setAttribute("aria-valuetext", "Pergunta " + (atual + 1) + " de " + PASSOS.length);
     document.getElementById("voltar").hidden = atual === 0;
 
     var box = document.createElement("div"); box.className = "pergunta";
