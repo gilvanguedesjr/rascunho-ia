@@ -6,6 +6,7 @@
   --r:26px;
 }
 *{box-sizing:border-box}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
 h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0}
@@ -47,13 +48,13 @@ body[data-tela="conteudo"] #conteudo{display:block;animation:sobe .45s ease both
 .barra{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
 .barra i{display:block;height:100%;width:0;background:#fff;border-radius:999px;transition:width .35s ease}
 .conta{display:flex;justify-content:space-between;align-items:center;margin:14px 0 34px;font-size:13px;color:var(--muted)}
-.voltar{background:none;border:0;color:var(--muted);font:500 13px var(--sans);cursor:pointer;padding:6px 0}
+.voltar{background:none;border:0;color:var(--muted);font:500 13px var(--sans);cursor:pointer;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
 .voltar[hidden]{visibility:hidden;display:block}
 .pergunta{animation:sobe .35s ease both}
 .pergunta h2{font-size:clamp(25px,6.6vw,34px);margin-bottom:10px}
 .pergunta p.dica{color:var(--muted);margin:0 0 22px;font-size:15.5px}
 .campo{width:100%;font:500 19px var(--sans);padding:18px 20px;border:1.5px solid var(--line-2);border-radius:20px;background:var(--card);color:#fff;outline:none;transition:border-color .15s}
-.campo::placeholder{color:#555}
+.campo::placeholder{color:#a3a3a3}
 .campo:focus{border-color:#fff}
 .campo.ruim{border-color:var(--erro)}
 .opcoes{display:grid;gap:10px}
@@ -86,7 +87,7 @@ ol.mini li{margin-bottom:6px}
 .funcoes b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}
 .bloco{background:#101010;border:1px solid var(--line-2);border-radius:24px;margin:16px 0 6px;overflow:hidden}
 .bloco .cab{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.copiar{border:0;cursor:pointer;background:#fff;color:#0a0a0a;font:700 13px var(--sans);padding:9px 18px;border-radius:999px}
+.copiar{border:0;cursor:pointer;background:#fff;color:#0a0a0a;font:700 13px var(--sans);padding:9px 18px;min-height:44px;border-radius:999px}
 .copiar.feito{background:#cfcfcf}
 .bloco pre{margin:0;padding:20px;white-space:pre-wrap;word-break:break-word;font:400 14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6e6e6}
 .nota{border:1px dashed var(--line-2);border-radius:22px;padding:15px 18px;font-size:15px;color:var(--soft);margin-top:14px}
@@ -98,6 +99,6 @@ ol.mini li{margin-bottom:6px}
 .final a.sec{display:block;color:#0a0a0a;font-weight:700;margin-top:16px;font-size:15px}
 .pilares{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:40px 0 0;padding:0;list-style:none}
 .pilares li{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
-footer{padding:28px 0 46px;font-size:12.5px;color:var(--muted);text-align:center;position:relative;z-index:1}
+footer{padding:28px 0 calc(46px + env(safe-area-inset-bottom));font-size:12.5px;color:var(--muted);text-align:center;position:relative;z-index:1}
 footer a{color:inherit}
 @media (max-width:430px){.funcoes{grid-template-columns:1fr}}
