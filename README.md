@@ -49,3 +49,7 @@ No ar em **https://comunidadeguedes.site** pelo GitHub Pages: todo push na `main
 ```
 https://comunidadeguedes.site/?n={{first_name}}&utm_source=instagram&utm_medium=dm&utm_campaign=rascunho
 ```
+
+## Outras páginas
+
+- `stopsom/`: página de atendimento da Stop Som (cliente da assessoria) para os anúncios de 17 a 23/12/2026, com os WhatsApp do Tribinha e do Alex. Endereço: comunidadeguedes.site/stopsom/
